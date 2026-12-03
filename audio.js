@@ -1,3 +1,9 @@
+const AUDIO_START_TIMES = {
+  inicio: 5, // duki-fondo.mp3 (segundos)
+  cofres: [0, 5, 28, 26, 10], // carta-1.mp3 a carta-5.mp3 (segundos)
+  final: 7 // diomedes-cumple.mp3 (segundos)
+};
+
 (() => {
   const routes = {
     inicio: "assets/audio/duki-fondo.mp3",
@@ -24,6 +30,11 @@
     final: createAudio(routes.final, false)
   };
   const allTracks = [tracks.inicio, ...tracks.cofres, tracks.final];
+  const startTimesByAudio = new Map([
+    [tracks.inicio, AUDIO_START_TIMES.inicio],
+    ...tracks.cofres.map((audio, index) => [audio, AUDIO_START_TIMES.cofres[index]]),
+    [tracks.final, AUDIO_START_TIMES.final]
+  ]);
   const routesByAudio = new Map([
     [tracks.inicio, routes.inicio],
     ...tracks.cofres.map((audio, index) => [audio, routes.cofres[index]]),
@@ -59,6 +70,7 @@
     tracks.inicio.volume = 0.30;
     activeAudio = tracks.inicio;
     try {
+      tracks.inicio.currentTime = startTimesByAudio.get(tracks.inicio) || 0;
       const playPromise = tracks.inicio.play();
       if (playPromise && typeof playPromise.catch === "function") {
         playPromise.catch(error => warnPlayFailure(tracks.inicio, error));
@@ -72,11 +84,11 @@
     if (!targetAudio || targetAudio === activeAudio) return;
 
     const requestId = ++playRequestId;
-    targetAudio.muted = isMuted;
-    targetAudio.volume = 0;
-
     let playPromise;
     try {
+      targetAudio.currentTime = startTimesByAudio.get(targetAudio) || 0;
+      targetAudio.muted = isMuted;
+      targetAudio.volume = 0;
       playPromise = targetAudio.play();
     } catch (error) {
       warnPlayFailure(targetAudio, error);
