@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#040608">
+  <title>Spider-Man: Birthday Maze</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game-canvas" aria-label="Laberinto nocturno isométrico. Muévete con las flechas o WASD."></canvas>
+
+  <header class="hud" aria-label="Estado del juego">
+    <div class="game-title"><span>STAGE 01</span></div>
+    <div class="hud-status">
+      <strong id="chest-counter">COFRES: 0/5</strong>
+      <span id="objective">Encuentra los cinco recuerdos ocultos</span>
+    </div>
+    <button id="sound-toggle" class="sound-button" type="button" aria-label="Silenciar sonido" title="Silenciar sonido">
+      <span id="sound-icon" aria-hidden="true">♫</span>
+    </button>
+  </header>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <nav class="mobile-controls" aria-label="Controles direccionales">
+    <button class="dpad up" type="button" data-direction="up" aria-label="Arriba">▲</button>
+    <button class="dpad left" type="button" data-direction="left" aria-label="Izquierda">◀</button>
+    <button class="dpad down" type="button" data-direction="down" aria-label="Abajo">▼</button>
+    <button class="dpad right" type="button" data-direction="right" aria-label="Derecha">▶</button>
+  </nav>
+
+  <section id="welcome-modal" class="overlay" aria-labelledby="welcome-title">
+    <article class="dialog arcade-dialog welcome-dialog">
+      <div class="arcade-score"><span>1UP</span><strong>HIGH SCORE <b>1980</b></strong></div>
+      <p class="eyebrow">A birthday adventure</p>
+      <h1 id="welcome-title">SPIDER-MAN:<br>BIRTHDAY MAZE</h1>
+      <div class="arcade-march" aria-label="Pac-Man, puntos y fantasmas">
+        <span class="pacman" aria-hidden="true"></span>
+        <span class="arcade-dots" aria-hidden="true">• • • •</span>
+        <span class="arcade-ghost ghost-red" aria-hidden="true"><i></i><i></i></span>
+        <span class="arcade-ghost ghost-cyan" aria-hidden="true"><i></i><i></i></span>
+        <span class="arcade-ghost ghost-orange" aria-hidden="true"><i></i><i></i></span>
+      </div>
+      <p>Explora un bosque encantado, encuentra cinco recuerdos y descubre el portal que aguarda en el bosque.</p>
+      <button id="start-button" class="primary-button arcade-button" type="button">▶ PRESS START</button>
+      <span class="dialog-note">Usa WASD, las flechas o la cruceta para caminar ♡</span>
+    </article>
+  </section>
+
+  <section id="letter-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+    <article class="dialog arcade-dialog letter-dialog">
+      <p id="letter-progress" class="memory-label">MEMORY 01 / 05</p>
+      <div class="pixel-divider" aria-hidden="true">• • • • • • • • • • • •</div>
+      <h2 id="letter-title"></h2>
+      <p id="letter-message" class="letter-message"></p>
+      <button id="continue-button" class="primary-button arcade-button" type="button">CONTINUAR ▶</button>
+    </article>
+  </section>
+
+  <section id="ending-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="ending-title">
+    <article class="dialog arcade-dialog ending-dialog">
+      <p class="eyebrow">STAGE CLEAR</p>
+      <h2 id="ending-title">¡Feliz Cumpleaños!</h2>
+      <p>Que este nuevo año esté lleno de aventuras bonitas, sueños cumplidos y muchísimo amor. Gracias por ser una persona tan especial. ♡</p>
+      <div class="ending-actions">
+        <button id="read-again-button" class="secondary-button arcade-button" type="button">RELEER CARTAS</button>
+        <button id="restart-button" class="primary-button arcade-button" type="button">JUGAR OTRA VEZ</button>
+      </div>
+    </article>
+  </section>
+
+  <section id="cards-viewer-modal" class="overlay cards-viewer-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="cards-viewer-title">
+    <article class="dialog arcade-dialog cards-viewer-dialog">
+      <p class="eyebrow">MEMORY SELECT</p>
+      <p id="cards-viewer-progress" class="memory-label">MEMORY 01 / 05</p>
+      <nav class="card-tabs" aria-label="Seleccionar carta">
+        <button class="card-tab active" type="button" data-card-index="0" aria-pressed="true">01</button>
+        <button class="card-tab" type="button" data-card-index="1" aria-pressed="false">02</button>
+        <button class="card-tab" type="button" data-card-index="2" aria-pressed="false">03</button>
+        <button class="card-tab" type="button" data-card-index="3" aria-pressed="false">04</button>
+        <button class="card-tab" type="button" data-card-index="4" aria-pressed="false">05</button>
+      </nav>
+      <h2 id="cards-viewer-title"></h2>
+      <p id="cards-viewer-message" class="letter-message"></p>
+      <button id="back-to-celebration-button" class="primary-button arcade-button" type="button">VOLVER AL FESTEJO ▶</button>
+    </article>
+  </section>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
